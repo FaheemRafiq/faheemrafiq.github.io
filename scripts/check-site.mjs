@@ -24,7 +24,7 @@ const required = [
 	"Quarantine",
 ];
 // No real phone digits are stored here: phone numbers are caught by pattern.
-const forbidden = ["Aria", "perfect-brew", "faheemrafiq.dev", ">Shipped<", ">In production<", "EU/US", "time-zone overlap"];
+const forbidden = ["Aria", "perfect-brew", "faheemrafiq.dev", ">Shipped<", ">In production<", "must not lose money", "EU/US", "time-zone overlap"];
 const phonePatterns = [/(?:\+?\s*\(?92\)?|\b0)[\s().-]*3(?:[\s().-]*\d){9}/];
 
 const failures = [];
@@ -45,6 +45,7 @@ if (flowCount !== 4) failures.push(`expected exactly 4 flow maps, found ${flowCo
 if (html) {
 	const count = (re) => (html.match(re) || []).length;
 	if (count(/<h1[\s>]/g) !== 1) failures.push("page must have exactly one <h1>");
+	if (!/<h1[^>]*>\s*Faheem Rafiq\s*<\/h1>/.test(html)) failures.push("the <h1> must be the name: Faheem Rafiq");
 	if (html.includes("<script")) failures.push("page must not ship any <script>");
 	const main = html.indexOf("<main"), mainEnd = html.indexOf("</main>");
 	for (const id of ["top", "contact"]) {

@@ -39,7 +39,6 @@ export type Education = {
 
 export const profile = {
 	name: "Faheem Rafiq",
-	headline: "Full-stack engineer for systems that must not lose money.",
 	role: "Full-Stack Engineer · Node.js, TypeScript, AI",
 	place: "Lahore, Pakistan",
 	availability: "Open to remote work worldwide",

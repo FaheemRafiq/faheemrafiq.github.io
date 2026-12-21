@@ -5,13 +5,11 @@ import { contact, profile, stats } from "../data/cv";
 <section id="top" aria-label="Introduction" class="band on-dark" style="padding-top: 4rem">
 	<div class="band-inner">
 		<p class="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">
-			<span>{profile.name}</span>
-			<span aria-hidden="true">·</span>
 			<span>{profile.place}</span>
 			<span aria-hidden="true">·</span>
 			<span><span aria-hidden="true" class="accent">●</span> {profile.availability}</span>
 		</p>
-		<h1 class="mt-6 max-w-4xl text-[clamp(2.5rem,7vw,5.25rem)] font-semibold leading-[1.02]">{profile.headline}</h1>
+		<h1 class="mt-6 text-[clamp(3rem,12vw,8.5rem)] font-semibold leading-[0.95] tracking-tighter">{profile.name}</h1>
 		<p class="mt-6 font-mono text-base font-semibold accent">{profile.role}</p>
 		<p class="muted mt-4 max-w-3xl text-lg">{profile.summary}</p>
 		<p class="mt-8 flex flex-wrap gap-4">
