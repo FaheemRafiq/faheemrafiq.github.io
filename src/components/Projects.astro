@@ -1,19 +1,34 @@
 ---
 import { projects } from "../data/cv";
-import Entry from "./Entry.astro";
+import CaseFile from "./CaseFile.astro";
 import Points from "./Points.astro";
-import Section from "./Section.astro";
+
+const featured = projects.filter((p) => p.flows);
+const more = projects.filter((p) => !p.flows);
 ---
 
-<Section id="projects" title="Projects" kicker={`${projects.length} entries`}>
-	{
-		projects.map((p) => (
-			<Entry no={p.no} title={p.name} meta={p.kind} stamp={p.stamp}>
-				<Points items={p.points} />
-				<ul class="mt-5 flex flex-wrap gap-2" aria-label={`${p.name} technologies`}>
-					{p.stack.map((s) => <li class="tag">{s}</li>)}
-				</ul>
-			</Entry>
-		))
-	}
-</Section>
+<section id="projects" aria-labelledby="projects-title" class="band on-paper">
+	<div class="band-inner">
+		<p class="eyebrow">03 / Work</p>
+		<h2 id="projects-title" class="section-title">Projects</h2>
+		<p class="muted mt-3 max-w-2xl">Three case files with a map of how each one works, then more of my work.</p>
+		{featured.map((p) => <CaseFile project={p} />)}
+
+		<h3 class="mt-16 text-2xl font-semibold">More work</h3>
+		<div class="mt-6 grid gap-5 sm:grid-cols-2">
+			{
+				more.map((p) => (
+					<article class="panel">
+						<p class="eyebrow">No. {p.no} · {p.kind}</p>
+						<h4 class="mt-1 font-display text-2xl font-semibold">{p.name}</h4>
+						{p.stamp && <p class="mt-2"><span class="stamp">{p.stamp}</span></p>}
+						<Points items={p.points} />
+						<ul class="mt-4 flex flex-wrap gap-2" aria-label={`${p.name} technologies`}>
+							{p.stack.map((s) => <li class="tag">{s}</li>)}
+						</ul>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>

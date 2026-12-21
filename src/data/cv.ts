@@ -8,7 +8,16 @@ export type Job = {
 	points: string[];
 };
 
+export type Flow = {
+	title: string;
+	/** true = steps happen in order (arrows); false = parts of a system (no arrows) */
+	sequence: boolean;
+	steps: { label: string; note?: string }[];
+};
+
 export type Project = {
+	headline?: string;
+	flows?: Flow[];
 	no: string;
 	name: string;
 	kind: string;
@@ -30,6 +39,7 @@ export type Education = {
 
 export const profile = {
 	name: "Faheem Rafiq",
+	headline: "Full-stack engineer for systems that must not lose money.",
 	role: "Full-Stack Engineer · Node.js, TypeScript, AI",
 	place: "Lahore, Pakistan",
 	availability: "Open to remote (EU/US time-zone overlap)",
@@ -57,6 +67,20 @@ export const projects: Project[] = [
 	{
 		no: "01",
 		name: "PushWarden",
+		headline: "A malware campaign hit our repositories. I built the tool that cleaned them.",
+		flows: [
+			{
+				title: "How it protects a machine",
+				sequence: true,
+				steps: [
+					{ label: "Watch files and processes", note: "real time" },
+					{ label: "Match 7 malware families" },
+					{ label: "Quarantine", note: "one-command restore" },
+					{ label: "Clean every infected GitHub branch", note: "no force-push" },
+					{ label: "Signed updates", note: "ed25519, SHA-256" },
+				],
+			},
+		],
 		kind: "Developer malware protection",
 		stack: ["Go", "Wails", "React", "Linux", "macOS", "Windows"],
 		stamp: "Used daily by my team",
@@ -69,6 +93,30 @@ export const projects: Project[] = [
 	{
 		no: "02",
 		name: "Vymo Bot / VymoPay",
+		headline: "A full crypto platform that lives inside Telegram.",
+		flows: [
+			{
+				title: "Main parts",
+				sequence: false,
+				steps: [
+					{ label: "Node.js backend", note: "Express, NestJS" },
+					{ label: "Key Management Service", note: "Go, AES-256-GCM" },
+					{ label: "Ledger", note: "Go" },
+					{ label: "AML and SWIFT checks", note: "NestJS" },
+				],
+			},
+			{
+				title: "A withdrawal, exactly once",
+				sequence: true,
+				steps: [
+					{ label: "Withdrawal request" },
+					{ label: "Idempotency key", note: "same key, same result" },
+					{ label: "MongoDB transaction" },
+					{ label: "Queue job", note: "BullMQ" },
+					{ label: "Retry, then dead-letter queue", note: "if it keeps failing" },
+				],
+			},
+		],
 		kind: "Telegram crypto platform (Team Lead)",
 		stack: ["Node.js", "NestJS", "Go", "MongoDB", "Redis"],
 		stamp: "Team Lead",
@@ -82,6 +130,21 @@ export const projects: Project[] = [
 	{
 		no: "03",
 		name: "AI Support Agent",
+		headline: "An AI support agent with read-only access and a guard on every tool call.",
+		flows: [
+			{
+				title: "From question to answer",
+				sequence: true,
+				steps: [
+					{ label: "Question on Telegram" },
+					{ label: "Role check", note: "owner, staff or client" },
+					{ label: "Permission guard", note: "on every tool call" },
+					{ label: "Query check", note: "collections, operators, row and time limits" },
+					{ label: "Read-only data", note: "MongoDB and codebase" },
+					{ label: "Answer", note: "clients see only their own rows" },
+				],
+			},
+		],
 		kind: "Telegram",
 		stack: ["Claude Agent SDK", "TypeScript", "MongoDB", "PostgreSQL", "Telegram Bot API"],
 		stamp: "Built and run",
@@ -151,3 +214,42 @@ export const contact: Contact = {
 	github: "https://github.com/FaheemRafiq",
 	linkedin: "https://www.linkedin.com/in/faheem-khan-214909182",
 };
+
+export type DoingCard = { title: string; text: string; tags: string[] };
+
+export const doing: DoingCard[] = [
+	{
+		title: "Backend systems",
+		text: "Production APIs and services in Node.js and TypeScript (NestJS, Express), Go and PHP/Laravel.",
+		tags: ["Node.js", "NestJS", "Go", "Laravel"],
+	},
+	{
+		title: "Crypto and payments",
+		text: "Wallets, a ledger, key management and AML checks for platforms that move real money.",
+		tags: ["Ledger", "KMS", "AML", "Cards"],
+	},
+	{
+		title: "AI agents",
+		text: "LLM features that do real work: support agents, tool calling and real-time voice.",
+		tags: ["Claude Agent SDK", "OpenAI Realtime", "Tool calling"],
+	},
+	{
+		title: "Security tools",
+		text: "Malware protection, access control and careful handling of secrets.",
+		tags: ["PushWarden", "Access control", "Secrets"],
+	},
+];
+
+// DRAFT quotes in Faheem's voice, built from his CV. He must confirm or edit them before launch.
+export const quotes: { text: string; about: string }[] = [
+	{ text: "Read-only by default.", about: "On giving an AI agent access to data" },
+	{ text: "A retry must never pay twice.", about: "On exactly-once withdrawals" },
+	{ text: "When the problem hurts, build the tool.", about: "On building PushWarden" },
+];
+
+export const stats = [
+	{ value: "3+", label: "years building production apps" },
+	{ value: "40+", label: "frontend projects managed" },
+	{ value: "25%", label: "faster, from query tuning and caching" },
+	{ value: "200+", label: "automated tests in PushWarden" },
+];

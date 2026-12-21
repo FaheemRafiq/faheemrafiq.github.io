@@ -1,0 +1,22 @@
+---
+import { skills } from "../data/cv";
+---
+
+<section id="technologies" aria-labelledby="technologies-title" class="band on-dark">
+	<div class="band-inner">
+		<p class="eyebrow">04 / Tools</p>
+		<h2 id="technologies-title" class="section-title">Technologies</h2>
+		<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+			{
+				skills.map((g) => (
+					<article class="panel">
+						<h3 class="eyebrow accent">{g.label}</h3>
+						<ul class="mt-4 flex flex-wrap gap-2" aria-label={`${g.label} technologies`}>
+							{g.items.map((i) => <li class="tag">{i}</li>)}
+						</ul>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>

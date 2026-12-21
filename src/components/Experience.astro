@@ -1,0 +1,29 @@
+---
+import { education, work } from "../data/cv";
+import Points from "./Points.astro";
+---
+
+<section id="experience" aria-labelledby="experience-title" class="band on-dark">
+	<div class="band-inner">
+		<p class="eyebrow">02 / Career</p>
+		<h2 id="experience-title" class="section-title">Experience</h2>
+		<ol class="timeline">
+			{
+				work.map((job) => (
+					<li>
+						<p class="eyebrow accent">{job.years} · {job.place}</p>
+						<h3 class="mt-1 text-2xl font-semibold sm:text-3xl">{job.role}</h3>
+						<p class="muted">{job.company}</p>
+						<Points items={job.points} />
+					</li>
+				))
+			}
+			<li>
+				<p class="eyebrow accent">{education.years} · {education.place}</p>
+				<h3 class="mt-1 text-2xl font-semibold sm:text-3xl">{education.school}</h3>
+				<p class="muted">{education.degree}</p>
+				<p class="mt-3 max-w-3xl">{education.note}</p>
+			</li>
+		</ol>
+	</div>
+</section>

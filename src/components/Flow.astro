@@ -1,0 +1,23 @@
+---
+import type { Flow } from "../data/cv";
+
+interface Props {
+	flow: Flow;
+}
+const { flow } = Astro.props;
+const cols = flow.steps.length >= 6 ? 3 : flow.steps.length;
+---
+
+<div class="mt-8">
+	<h4 class="eyebrow" style="color: var(--accent)">{flow.title}</h4>
+	<ol class:list={["flow", flow.sequence && "flow--seq"]} style={`--cols:${cols}`} aria-label={flow.title}>
+		{
+			flow.steps.map((step, i) => (
+				<li class:list={[(i + 1) % cols === 0 && "flow-end"]}>
+					{step.label}
+					{step.note && <small>{step.note}</small>}
+				</li>
+			))
+		}
+	</ol>
+</div>

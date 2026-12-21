@@ -2,94 +2,78 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Paper ledger look: cream page, faint ruled lines, thick black rules, one orange accent. */
-
 @layer base {
 	html {
-		background: #f4ecd8;
-		color: #15130f;
-		-webkit-text-size-adjust: 100%;
+		background: #0b100d;
 		scroll-behavior: smooth;
+		scroll-padding-top: 4.5rem;
+		-webkit-text-size-adjust: 100%;
 	}
-
 	body {
-		font-family: "Fraunces Variable", Georgia, "Times New Roman", serif;
+		font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 		font-size: 1.0625rem;
 		line-height: 1.65;
-		background-image: linear-gradient(to bottom, transparent 31px, rgba(21, 19, 15, 0.06) 32px);
-		background-size: 100% 32px;
+		color: #d8e6dc;
 		overflow-wrap: break-word;
 	}
-
-	::selection {
-		background: #e8590c;
-		color: #15130f;
+	h1, h2, h3, blockquote {
+		font-family: "Fraunces Variable", Georgia, "Times New Roman", serif;
+		letter-spacing: -0.02em;
 	}
-
-	a {
-		text-decoration-line: underline;
-		text-decoration-thickness: 2px;
-		text-underline-offset: 4px;
-	}
-
-	a:hover {
-		color: #b8400a;
-	}
-
-	:focus-visible {
-		outline: 3px solid #e8590c;
-		outline-offset: 3px;
-	}
+	::selection { background: #3ddc84; color: #0b100d; }
+	a { text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+	:focus-visible { outline: 3px solid #3ddc84; outline-offset: 3px; }
+	.on-paper :focus-visible { outline-color: #166534; }
 }
 
 @layer components {
-	/* thick black rule that opens every ledger entry */
-	.rule {
-		border-top: 3px solid #15130f;
+	.on-dark { --bg: #0b100d; --fg: #d8e6dc; --muted: #8aa595; --line: #26332b; --accent: #3ddc84; --panel: #131a16; }
+	.on-paper { --bg: #f4ecd8; --fg: #15130f; --muted: #4d4739; --line: #15130f; --accent: #166534; --panel: #fbf6e9; }
+
+	.band { background: var(--bg); color: var(--fg); padding: 5rem 0; }
+	.band-inner { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+	@media (min-width: 640px) { .band-inner { padding: 0 2rem; } .band { padding: 6.5rem 0; } }
+
+	.eyebrow { font-family: "JetBrains Mono Variable", ui-monospace, Menlo, monospace; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+	.section-title { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 600; line-height: 1.1; margin-top: 0.5rem; }
+	.muted { color: var(--muted); }
+	.accent { color: var(--accent); }
+
+	.btn { display: inline-block; padding: 0.75rem 1.25rem; border: 2px solid var(--accent); font-family: "JetBrains Mono Variable", ui-monospace, Menlo, monospace; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; font-weight: 700; }
+	.btn-solid { background: var(--accent); color: #0b100d; }
+	.btn-line { color: var(--accent); }
+	.btn:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+
+	.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1.25rem; }
+	.on-paper .panel { border: 2px solid var(--line); }
+
+	.tag { display: inline-block; border: 1px solid var(--muted); border-radius: 4px; padding: 0 0.5rem; font-family: "JetBrains Mono Variable", ui-monospace, Menlo, monospace; font-size: 0.8rem; line-height: 1.8; color: var(--fg); }
+
+	.stamp { display: inline-block; border: 2px solid var(--accent); color: var(--accent); padding: 0.1rem 0.5rem; font-family: "JetBrains Mono Variable", ui-monospace, Menlo, monospace; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+
+	.points { list-style: none; padding: 0; margin: 1rem 0 0; max-width: 46rem; }
+	.points li { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+	.points li::before { content: "\2192"; color: var(--accent); font-family: "JetBrains Mono Variable", ui-monospace, Menlo, monospace; }
+
+	/* flow maps: an ordered list of steps, laid out in a grid with clean row breaks */
+	.flow { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 1.5rem 2.25rem; padding: 0; margin: 0.75rem 0 0; }
+	.flow > li { position: relative; min-width: 0; border: 1px solid var(--accent); border-radius: 6px; padding: 0.7rem 0.8rem; background: var(--bg); color: var(--fg); font-size: 0.95rem; line-height: 1.35; }
+	.flow > li small { display: block; margin-top: 0.25rem; color: var(--muted); font-size: 0.8rem; }
+	.flow--seq > li { counter-increment: step; }
+	.flow--seq > li::before { content: counter(step); display: block; font-family: "JetBrains Mono Variable", ui-monospace, Menlo, monospace; font-size: 0.7rem; color: var(--accent); margin-bottom: 0.2rem; }
+	.flow--seq > li:not(:last-child)::after { content: "\2192"; position: absolute; right: -1.7rem; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 1.25rem; }
+	@media (min-width: 901px) { .flow--seq > li.flow-end::after { display: none; } }
+	@media (max-width: 900px) {
+		.flow { grid-template-columns: minmax(0, 1fr); gap: 2rem; max-width: 30rem; }
+		.flow--seq > li:not(:last-child)::after { content: "\2193"; right: auto; left: 50%; top: auto; bottom: -1.75rem; transform: translateX(-50%); }
 	}
 
-	.label {
-		font-family: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
-		font-size: 0.75rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-	}
-
-	/* rubber-stamp status label */
-	.stamp {
-		display: inline-block;
-		border: 2px solid #b8400a;
-		color: #b8400a;
-		padding: 0.1rem 0.5rem;
-		font-family: "JetBrains Mono Variable", ui-monospace, Menlo, monospace;
-		font-size: 0.7rem;
-		font-weight: 700;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		transform: rotate(-2deg);
-		background: #f4ecd8;
-	}
-
-	.tag {
-		display: inline-block;
-		border: 1.5px solid #15130f;
-		padding: 0 0.5rem;
-		font-family: "JetBrains Mono Variable", ui-monospace, Menlo, monospace;
-		font-size: 0.8rem;
-		line-height: 1.7;
-		background: #f4ecd8;
-	}
+	.timeline { list-style: none; margin: 2rem 0 0; padding: 0 0 0 1.5rem; border-left: 2px solid var(--line); }
+	.timeline > li { position: relative; padding-bottom: 2.5rem; }
+	.timeline > li::before { content: ""; position: absolute; left: calc(-1.5rem - 7px); top: 0.45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-	html {
-		scroll-behavior: auto;
-	}
-
-	*,
-	*::before,
-	*::after {
-		animation: none !important;
-		transition: none !important;
-	}
+	html { scroll-behavior: auto; }
+	*, *::before, *::after { animation: none !important; transition: none !important; }
 }

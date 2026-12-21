@@ -1,0 +1,22 @@
+---
+import { profile } from "../data/cv";
+const links = [
+	["What I do", "#what-i-do"],
+	["Experience", "#experience"],
+	["Projects", "#projects"],
+	["Technologies", "#technologies"],
+	["How I think", "#how-i-think"],
+	["Contact", "#contact"],
+];
+---
+
+<div class="on-dark sticky top-0 z-40 border-b" style="background: var(--bg); border-color: var(--line)">
+	<nav aria-label="Main" class="band-inner flex items-center justify-between gap-6 py-3">
+		<a href="#top" class="shrink-0 font-display text-lg font-semibold no-underline" aria-label={`${profile.name}, back to top`}>
+			FR<span class="accent">.</span>
+		</a>
+		<ul class="eyebrow flex gap-5 overflow-x-auto whitespace-nowrap py-1">
+			{links.map(([name, href]) => <li><a href={href} class="no-underline hover:underline" style="color: var(--fg)">{name}</a></li>)}
+		</ul>
+	</nav>
+</div>

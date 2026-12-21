@@ -1,21 +1,22 @@
 ---
 import { contact, profile } from "../data/cv";
-import Section from "./Section.astro";
 ---
 
-<Section id="contact" title="Contact" kicker="Open to remote">
-	<div class="rule pt-8">
-		<p class="max-w-2xl text-lg">{profile.availability}. Send me a message about a role or a project.</p>
-		<p class="mt-6">
-			<a
-				href={`mailto:${contact.email}`}
-				class="font-display text-[clamp(1.5rem,6vw,3.5rem)] font-semibold leading-tight tracking-tight [overflow-wrap:anywhere]"
-				>{contact.email}</a
-			>
+<section id="contact" aria-labelledby="contact-title" class="band on-dark">
+	<div class="band-inner">
+		<p class="eyebrow">06 / Contact</p>
+		<h2 id="contact-title" class="section-title">Let's talk</h2>
+		<p class="muted mt-4 max-w-2xl text-lg">{profile.availability}. Send me a message about a role or a project.</p>
+		<p class="mt-8">
+			<a href={`mailto:${contact.email}`} class="font-display text-[clamp(1.4rem,5.5vw,3rem)] font-semibold leading-tight accent [overflow-wrap:anywhere]">{contact.email}</a>
 		</p>
-		<ul class="label mt-8 flex flex-wrap gap-x-6 gap-y-3">
-			<li><a href={contact.github} rel="noopener noreferrer">GitHub</a></li>
-			<li><a href={contact.linkedin} rel="noopener noreferrer">LinkedIn</a></li>
-		</ul>
+		<p class="mt-8 flex flex-wrap gap-4">
+			<a class="btn btn-line" href={contact.github} rel="noopener noreferrer">GitHub</a>
+			<a class="btn btn-line" href={contact.linkedin} rel="noopener noreferrer">LinkedIn</a>
+		</p>
+		<p class="eyebrow mt-20 flex flex-wrap justify-between gap-2 border-t pt-4" style="border-color: var(--line)">
+			<span>© 2026 {profile.name}</span>
+			<span>Built with Astro</span>
+		</p>
 	</div>
-</Section>
+</section>

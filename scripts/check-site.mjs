@@ -14,6 +14,14 @@ const required = [
 	'lang="en"',
 	"og:title",
 	'name="description"',
+	"What I do",
+	"Experience",
+	"Technologies",
+	"How I think",
+	"Read-only by default",
+	"permission guard",
+	"idempotency key",
+	"Quarantine",
 ];
 // No real phone digits are stored here: phone numbers are caught by pattern.
 const forbidden = ["Aria", "perfect-brew", "faheemrafiq.dev", ">Shipped<", ">In production<"];
@@ -29,6 +37,10 @@ else {
 	for (const s of forbidden) if (html.includes(s)) failures.push(`forbidden text found: ${s}`);
 	for (const re of phonePatterns) if (re.test(html)) failures.push(`phone number pattern found: ${re}`);
 }
+
+// Every case file needs a flow map (an ordered list with class "flow").
+const flowCount = html ? (html.match(/<ol[^>]*class="[^"]*\bflow\b/g) || []).length : 0;
+if (flowCount < 3) failures.push(`expected at least 3 flow maps, found ${flowCount}`);
 
 // Links must look like links: the base style for <a> must underline them.
 const cssDir = "dist/_astro";

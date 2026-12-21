@@ -1,0 +1,20 @@
+---
+import { quotes } from "../data/cv";
+---
+
+<section id="how-i-think" aria-labelledby="how-i-think-title" class="band on-paper">
+	<div class="band-inner">
+		<p class="eyebrow">05 / Mindset</p>
+		<h2 id="how-i-think-title" class="section-title">How I think</h2>
+		<div class="mt-10 grid gap-8 md:grid-cols-3">
+			{
+				quotes.map((q) => (
+					<figure class="border-t-[3px] pt-5" style="border-color: var(--line)">
+						<blockquote class="text-3xl font-semibold leading-tight">“{q.text}”</blockquote>
+						<figcaption class="eyebrow mt-4">{q.about}</figcaption>
+					</figure>
+				))
+			}
+		</div>
+	</div>
+</section>

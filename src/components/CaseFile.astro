@@ -1,0 +1,24 @@
+---
+import type { Project } from "../data/cv";
+import Flow from "./Flow.astro";
+import Points from "./Points.astro";
+
+interface Props {
+	project: Project;
+}
+const { project: p } = Astro.props;
+---
+
+<article class="on-dark mt-8 rounded-md p-6 sm:p-9" style="background: var(--bg); color: var(--fg)">
+	<div class="flex flex-wrap items-center justify-between gap-3">
+		<p class="eyebrow">Case file {p.no} · {p.kind}</p>
+		{p.stamp && <span class="stamp">{p.stamp}</span>}
+	</div>
+	<h3 class="mt-4 max-w-3xl text-3xl font-semibold leading-tight sm:text-4xl">{p.headline}</h3>
+	<p class="eyebrow mt-3 accent">{p.name}</p>
+	<Points items={p.points} />
+	{p.flows?.map((flow) => <Flow flow={flow} />)}
+	<ul class="mt-8 flex flex-wrap gap-2" aria-label={`${p.name} technologies`}>
+		{p.stack.map((s) => <li class="tag">{s}</li>)}
+	</ul>
+</article>
