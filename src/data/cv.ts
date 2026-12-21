@@ -13,7 +13,7 @@ export type Project = {
 	name: string;
 	kind: string;
 	stack: string[];
-	stamp: string;
+	stamp?: string;
 	points: string[];
 	url?: string;
 };
@@ -71,7 +71,7 @@ export const projects: Project[] = [
 		name: "Vymo Bot / VymoPay",
 		kind: "Telegram crypto platform (Team Lead)",
 		stack: ["Node.js", "NestJS", "Go", "MongoDB", "Redis"],
-		stamp: "In production",
+		stamp: "Team Lead",
 		points: [
 			"Lead development of an all-in-one digital asset platform built entirely inside Telegram: multi-currency wallets with up to 500 deposit addresses per asset, automatic conversion to stablecoins, market and limit orders, crypto-backed loans, staking and AML risk checks.",
 			"Built the backend in Node.js (Express, NestJS) with Go services for the KMS and ledger.",
@@ -84,7 +84,7 @@ export const projects: Project[] = [
 		name: "AI Support Agent",
 		kind: "Telegram",
 		stack: ["Claude Agent SDK", "TypeScript", "MongoDB", "PostgreSQL", "Telegram Bot API"],
-		stamp: "Running",
+		stamp: "Built and run",
 		points: [
 			"Built and run a custom AI agent that answers staff and client questions on Telegram using read-only access to the MongoDB database and codebase, with role-based permissions (owner, staff, client).",
 			"Every tool call passes a permission guard; model-written MongoDB queries are validated (allowed collections, stages and operators, row and time limits), and each client only sees their own rows.",
@@ -95,7 +95,6 @@ export const projects: Project[] = [
 		name: "Real-time Voice AI",
 		kind: "OpenAI Realtime API",
 		stack: ["WebRTC", "TypeScript", "NestJS"],
-		stamp: "Shipped",
 		points: [
 			"Voice calls with an AI assistant over WebRTC; debugged NAT and ICE (STUN/TURN) connection failures.",
 		],
@@ -105,7 +104,7 @@ export const projects: Project[] = [
 		name: "Cardholder",
 		kind: "Laravel & React.js",
 		stack: ["Laravel", "React.js"],
-		stamp: "Shipped",
+		stamp: "Maintained",
 		points: [
 			"Maintained and enhanced a platform that converts cryptocurrency into US dollars by loading user-issued Visa cards, ensuring secure and efficient transactions.",
 		],
@@ -115,7 +114,7 @@ export const projects: Project[] = [
 		name: "Quikipay",
 		kind: "Laravel",
 		stack: ["Laravel", "Blade", "Passkeys"],
-		stamp: "Shipped",
+		stamp: "Integrated",
 		points: [
 			"Integrated Passkey authentication into the secure payment platform QuikiPay using Laravel and Blade templating, enhancing user security and reducing login vulnerabilities.",
 		],
@@ -125,7 +124,6 @@ export const projects: Project[] = [
 		name: "Aconomy.com",
 		kind: "Cryptocurrency banking module",
 		stack: ["Next.js", "Node.js"],
-		stamp: "Shipped",
 		points: ["Built parts of the crypto banking section in Next.js and Node.js."],
 	},
 ];

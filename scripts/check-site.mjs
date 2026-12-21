@@ -1,5 +1,5 @@
 // Checks the built site (dist/) for required and forbidden text.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 const SITE = "https://faheemrafiq.github.io";
 const required = [
@@ -15,7 +15,9 @@ const required = [
 	"og:title",
 	'name="description"',
 ];
-const forbidden = ["301 4670131", "Aria", "perfect-brew", "faheemrafiq.dev"];
+// No real phone digits are stored here: phone numbers are caught by pattern.
+const forbidden = ["Aria", "perfect-brew", "faheemrafiq.dev", ">Shipped<", ">In production<"];
+const phonePatterns = [/\+?92[\s-]?3\d\d[\s-]?\d{7}/, /\b0?3\d\d[\s-]?\d{7}\b/];
 
 const failures = [];
 const read = (p) => (existsSync(p) ? readFileSync(p, "utf8") : null);
@@ -25,7 +27,16 @@ if (html === null) failures.push("dist/index.html is missing (run the build firs
 else {
 	for (const s of required) if (!html.includes(s)) failures.push(`missing text: ${s}`);
 	for (const s of forbidden) if (html.includes(s)) failures.push(`forbidden text found: ${s}`);
+	for (const re of phonePatterns) if (re.test(html)) failures.push(`phone number pattern found: ${re}`);
 }
+
+// Links must look like links: the base style for <a> must underline them.
+const cssDir = "dist/_astro";
+const css = existsSync(cssDir)
+	? readdirSync(cssDir).filter((f) => f.endsWith(".css")).map((f) => readFileSync(`${cssDir}/${f}`, "utf8")).join("\n")
+	: "";
+if (!/(?:^|[,}])a\{[^}]*text-decoration(?:-line)?:underline/.test(css))
+	failures.push("links are not underlined by default (base style for <a>)");
 const robots = read("dist/robots.txt");
 if (!robots || !robots.includes(`${SITE}/sitemap-index.xml`))
 	failures.push("robots.txt must point to the github.io sitemap");
