@@ -6,5 +6,5 @@ import sSitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
 	site: "https://faheemrafiq.github.io",
-	integrations: [tailwind(), sSitemap()],
+	integrations: [tailwind({ applyBaseStyles: false }), sSitemap()],
 });
