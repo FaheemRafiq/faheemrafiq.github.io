@@ -24,7 +24,7 @@ const required = [
 	"Quarantine",
 ];
 // No real phone digits are stored here: phone numbers are caught by pattern.
-const forbidden = ["Aria", "perfect-brew", "faheemrafiq.dev", ">Shipped<", ">In production<"];
+const forbidden = ["Aria", "perfect-brew", "faheemrafiq.dev", ">Shipped<", ">In production<", "EU/US", "time-zone overlap"];
 const phonePatterns = [/(?:\+?\s*\(?92\)?|\b0)[\s().-]*3(?:[\s().-]*\d){9}/];
 
 const failures = [];

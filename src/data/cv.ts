@@ -42,7 +42,7 @@ export const profile = {
 	headline: "Full-stack engineer for systems that must not lose money.",
 	role: "Full-Stack Engineer · Node.js, TypeScript, AI",
 	place: "Lahore, Pakistan",
-	availability: "Open to remote (EU/US time-zone overlap)",
+	availability: "Open to remote work worldwide",
 	summary:
 		"Full-stack engineer with 3+ years of experience building production web applications in Node.js/TypeScript (NestJS, Express), Go and PHP/Laravel, now focused on shipping LLM features that do real work. Team Lead on Vymo Bot, a crypto platform inside Telegram: built its NestJS AML and SWIFT services and its Go Key Management Service (KMS) and ledger. Built an AI support agent on the Claude Agent SDK, real-time voice AI on OpenAI's Realtime API, and PushWarden, a Go malware-protection tool my team uses daily. Strong security habits: key management, access control, read-only AI data access and secrets handling.",
 };
