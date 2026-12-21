@@ -1,0 +1,21 @@
+---
+import { contact, profile } from "../data/cv";
+import Section from "./Section.astro";
+---
+
+<Section id="contact" title="Contact" kicker="Open for work">
+	<div class="rule pt-8">
+		<p class="max-w-2xl text-lg">{profile.availability}. Send me a message about a role or a project.</p>
+		<p class="mt-6">
+			<a
+				href={`mailto:${contact.email}`}
+				class="font-display text-[clamp(1.5rem,6vw,3.5rem)] font-semibold leading-tight tracking-tight [overflow-wrap:anywhere]"
+				>{contact.email}</a
+			>
+		</p>
+		<ul class="label mt-8 flex flex-wrap gap-x-6 gap-y-3">
+			<li><a href={contact.github} rel="noopener noreferrer">GitHub</a></li>
+			<li><a href={contact.linkedin} rel="noopener noreferrer">LinkedIn</a></li>
+		</ul>
+	</div>
+</Section>

@@ -1,0 +1,11 @@
+---
+import { education } from "../data/cv";
+import Entry from "./Entry.astro";
+import Section from "./Section.astro";
+---
+
+<Section id="education" title="Education" kicker="Degree">
+	<Entry no="E1" title={education.school} meta={`${education.degree} · ${education.years} · ${education.place}`}>
+		<p class="mt-4 max-w-3xl">{education.note}</p>
+	</Entry>
+</Section>

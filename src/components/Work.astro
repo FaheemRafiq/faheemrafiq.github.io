@@ -1,0 +1,16 @@
+---
+import { work } from "../data/cv";
+import Entry from "./Entry.astro";
+import Points from "./Points.astro";
+import Section from "./Section.astro";
+---
+
+<Section id="work" title="Work" kicker="Employment record">
+	{
+		work.map((job, i) => (
+			<Entry no={`W${i + 1}`} title={job.role} meta={`${job.company} · ${job.years} · ${job.place}`}>
+				<Points items={job.points} />
+			</Entry>
+		))
+	}
+</Section>

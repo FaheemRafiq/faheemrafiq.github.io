@@ -1,0 +1,19 @@
+---
+import { projects } from "../data/cv";
+import Entry from "./Entry.astro";
+import Points from "./Points.astro";
+import Section from "./Section.astro";
+---
+
+<Section id="projects" title="Projects" kicker={`${projects.length} entries`}>
+	{
+		projects.map((p) => (
+			<Entry no={p.no} title={p.name} meta={p.kind} stamp={p.stamp}>
+				<Points items={p.points} />
+				<ul class="mt-5 flex flex-wrap gap-2" aria-label={`${p.name} technologies`}>
+					{p.stack.map((s) => <li class="tag">{s}</li>)}
+				</ul>
+			</Entry>
+		))
+	}
+</Section>
