@@ -8,6 +8,7 @@
 		"start": "astro dev",
 		"build": "astro check && astro build",
 		"preview": "astro preview",
+		"check:site": "node scripts/check-site.mjs",
 		"astro": "astro",
 		"check": "biome check --apply-unsafe ."
 	},

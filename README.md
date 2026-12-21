@@ -1,3 +1,4 @@
-# Aria Template
+# faheemrafiq.github.io
 
-This is a personal blog, portfolio, or blog template created for [Astro](https://astro.build).
+My personal portfolio, built with [Astro](https://astro.build) and Tailwind CSS and deployed to GitHub Pages.
+All text lives in `src/data/cv.ts`. Run `pnpm dev` to work on it, and `pnpm build && pnpm check:site` to test it.
