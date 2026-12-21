@@ -1,6 +1,7 @@
 ---
 import Contact from "../components/Contact.astro";
 import Doing from "../components/Doing.astro";
+import Footer from "../components/Footer.astro";
 import Experience from "../components/Experience.astro";
 import Hero from "../components/Hero.astro";
 import Mindset from "../components/Mindset.astro";
@@ -16,13 +17,14 @@ import Base from "../layouts/Base.astro";
 	description="Faheem Rafiq is a full-stack engineer in Lahore, Pakistan: Node.js, TypeScript, Go and AI agents. Team Lead at ERS Tech, builder of PushWarden and Vymo Bot."
 >
 	<Nav />
-	<Hero />
 	<main id="main" tabindex="-1">
+		<Hero />
 		<Doing />
 		<Experience />
 		<Projects />
 		<Tech />
 		<Mindset />
+		<Contact />
 	</main>
-	<Contact />
+	<Footer />
 </Base>

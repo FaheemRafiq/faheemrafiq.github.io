@@ -4,11 +4,11 @@ export default {
 	theme: {
 		extend: {
 			colors: {
+				night: "#0b100d",
+				mint: "#3ddc84",
+				forest: "#166534",
 				paper: "#f4ecd8",
 				ink: "#15130f",
-				"ink-soft": "#4d4739",
-				signal: "#e8590c",
-				"signal-deep": "#b8400a",
 			},
 			fontFamily: {
 				display: ['"Fraunces Variable"', "Georgia", "serif"],

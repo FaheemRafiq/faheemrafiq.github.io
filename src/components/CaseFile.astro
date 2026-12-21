@@ -14,11 +14,11 @@ const { project: p } = Astro.props;
 		<p class="eyebrow">Case file {p.no} · {p.kind}</p>
 		{p.stamp && <span class="stamp">{p.stamp}</span>}
 	</div>
-	<h3 class="mt-4 max-w-3xl text-3xl font-semibold leading-tight sm:text-4xl">{p.headline}</h3>
-	<p class="eyebrow mt-3 accent">{p.name}</p>
+	<h3 class="mt-4 font-display text-xl font-semibold accent">{p.name}</h3>
+	{p.headline && <p class="mt-2 max-w-3xl font-display text-3xl font-semibold leading-tight sm:text-4xl">{p.headline}</p>}
 	<Points items={p.points} />
 	{p.flows?.map((flow) => <Flow flow={flow} />)}
-	<ul class="mt-8 flex flex-wrap gap-2" aria-label={`${p.name} technologies`}>
+	<ul role="list" class="mt-8 flex flex-wrap gap-2" aria-label={`${p.name} technologies`}>
 		{p.stack.map((s) => <li class="tag">{s}</li>)}
 	</ul>
 </article>

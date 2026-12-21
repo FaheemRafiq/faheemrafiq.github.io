@@ -10,13 +10,13 @@ const links = [
 ];
 ---
 
-<div class="on-dark sticky top-0 z-40 border-b" style="background: var(--bg); border-color: var(--line)">
+<header class="on-dark sticky top-0 z-40 border-b" style="background: var(--bg); border-color: var(--line)">
 	<nav aria-label="Main" class="band-inner flex items-center justify-between gap-6 py-3">
-		<a href="#top" class="shrink-0 font-display text-lg font-semibold no-underline" aria-label={`${profile.name}, back to top`}>
+		<a href="#top" class="shrink-0 font-display text-lg font-semibold no-underline" aria-label={`FR, ${profile.name}, back to top`}>
 			FR<span class="accent">.</span>
 		</a>
-		<ul class="eyebrow flex gap-5 overflow-x-auto whitespace-nowrap py-1">
+		<ul role="list" class="eyebrow flex gap-5 -mx-1.5 overflow-x-auto whitespace-nowrap px-1.5 py-1.5">
 			{links.map(([name, href]) => <li><a href={href} class="no-underline hover:underline" style="color: var(--fg)">{name}</a></li>)}
 		</ul>
 	</nav>
-</div>
+</header>

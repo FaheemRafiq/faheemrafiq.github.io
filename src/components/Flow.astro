@@ -5,12 +5,14 @@ interface Props {
 	flow: Flow;
 }
 const { flow } = Astro.props;
+const Tag = flow.sequence ? "ol" : "ul";
+const id = `flow-${flow.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 const cols = flow.steps.length >= 6 ? 3 : flow.steps.length;
 ---
 
 <div class="mt-8">
-	<h4 class="eyebrow" style="color: var(--accent)">{flow.title}</h4>
-	<ol class:list={["flow", flow.sequence && "flow--seq"]} style={`--cols:${cols}`} aria-label={flow.title}>
+	<h4 id={id} class="eyebrow" style="color: var(--accent)">{flow.title}</h4>
+	<Tag role="list" class:list={["flow", flow.sequence && "flow--seq"]} style={`--cols:${cols}`} aria-labelledby={id}>
 		{
 			flow.steps.map((step, i) => (
 				<li class:list={[(i + 1) % cols === 0 && "flow-end"]}>
@@ -19,5 +21,5 @@ const cols = flow.steps.length >= 6 ? 3 : flow.steps.length;
 				</li>
 			))
 		}
-	</ol>
+	</Tag>
 </div>

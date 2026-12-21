@@ -225,7 +225,7 @@ export const doing: DoingCard[] = [
 	},
 	{
 		title: "Crypto and payments",
-		text: "Wallets, a ledger, key management and AML checks for platforms that move real money.",
+		text: "Wallets, a ledger, key management and AML checks for crypto and card platforms.",
 		tags: ["Ledger", "KMS", "AML", "Cards"],
 	},
 	{
@@ -250,6 +250,6 @@ export const quotes: { text: string; about: string }[] = [
 export const stats = [
 	{ value: "3+", label: "years building production apps" },
 	{ value: "40+", label: "frontend projects managed" },
-	{ value: "25%", label: "faster, from query tuning and caching" },
+	{ value: "25%", label: "performance gain from query optimization and caching" },
 	{ value: "200+", label: "automated tests in PushWarden" },
 ];

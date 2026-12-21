@@ -11,7 +11,7 @@ import { skills } from "../data/cv";
 				skills.map((g) => (
 					<article class="panel">
 						<h3 class="eyebrow accent">{g.label}</h3>
-						<ul class="mt-4 flex flex-wrap gap-2" aria-label={`${g.label} technologies`}>
+						<ul role="list" class="mt-4 flex flex-wrap gap-2" aria-label={`${g.label} technologies`}>
 							{g.items.map((i) => <li class="tag">{i}</li>)}
 						</ul>
 					</article>

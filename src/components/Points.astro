@@ -5,6 +5,6 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<ul class="points">
+<ul role="list" class="points">
 	{items.map((item) => <li><span>{item}</span></li>)}
 </ul>

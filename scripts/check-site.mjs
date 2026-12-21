@@ -1,5 +1,5 @@
 // Checks the built site (dist/) for required and forbidden text.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 
 const SITE = "https://faheemrafiq.github.io";
 const required = [
@@ -25,7 +25,7 @@ const required = [
 ];
 // No real phone digits are stored here: phone numbers are caught by pattern.
 const forbidden = ["Aria", "perfect-brew", "faheemrafiq.dev", ">Shipped<", ">In production<"];
-const phonePatterns = [/\+?92[\s-]?3\d\d[\s-]?\d{7}/, /\b0?3\d\d[\s-]?\d{7}\b/];
+const phonePatterns = [/(?:\+?\s*\(?92\)?|\b0)[\s().-]*3(?:[\s().-]*\d){9}/];
 
 const failures = [];
 const read = (p) => (existsSync(p) ? readFileSync(p, "utf8") : null);
@@ -39,8 +39,32 @@ else {
 }
 
 // Every case file needs a flow map (an ordered list with class "flow").
-const flowCount = html ? (html.match(/<ol[^>]*class="[^"]*\bflow\b/g) || []).length : 0;
-if (flowCount < 3) failures.push(`expected at least 3 flow maps, found ${flowCount}`);
+const flowCount = html ? (html.match(/<(?:ol|ul)[^>]*class="[^"]*\bflow\b/g) || []).length : 0;
+if (flowCount !== 4) failures.push(`expected exactly 4 flow maps, found ${flowCount}`);
+
+if (html) {
+	const count = (re) => (html.match(re) || []).length;
+	if (count(/<h1[\s>]/g) !== 1) failures.push("page must have exactly one <h1>");
+	if (html.includes("<script")) failures.push("page must not ship any <script>");
+	const main = html.indexOf("<main"), mainEnd = html.indexOf("</main>");
+	for (const id of ["top", "contact"]) {
+		const at = html.indexOf(`id="${id}"`);
+		if (main < 0 || at < main || at > mainEnd) failures.push(`#${id} must be inside <main>`);
+	}
+	if (!/<footer[\s>]/.test(html)) failures.push("page needs a <footer>");
+	for (const name of ["PushWarden", "Vymo Bot", "AI Support Agent"])
+		if (!new RegExp(`<h3[^>]*>\\s*${name}`).test(html)) failures.push(`case file name must be an <h3>: ${name}`);
+	const lists = html.match(/<(?:ul|ol)\b[^>]*>/g) || [];
+	const bare = lists.filter((t) => !t.includes('role="list"'));
+	if (bare.length) failures.push(`${bare.length} list(s) without role="list" (CSS removes list style)`);
+	for (const [, id] of html.matchAll(/href="#([a-z-]+)"/g))
+		if (!html.includes(`id="${id}"`)) failures.push(`link target missing: #${id}`);
+}
+
+// Phone patterns must not appear anywhere in the source either.
+const walk = (d) => readdirSync(d).flatMap((f) => (statSync(`${d}/${f}`).isDirectory() ? walk(`${d}/${f}`) : [`${d}/${f}`]));
+for (const f of walk("src"))
+	for (const re of phonePatterns) if (re.test(readFileSync(f, "utf8"))) failures.push(`phone number pattern in ${f}`);
 
 // Links must look like links: the base style for <a> must underline them.
 const cssDir = "dist/_astro";
