@@ -5,7 +5,7 @@ const SITE = "https://faheemrafiq.github.io";
 const required = [
 	"Faheem Rafiq",
 	"PushWarden",
-	"Vymo Bot",
+	"VymoPay",
 	"Cardholder",
 	"Quikipay",
 	"Aconomy",
@@ -24,7 +24,7 @@ const required = [
 	"Quarantine",
 ];
 // No real phone digits are stored here: phone numbers are caught by pattern.
-const forbidden = ["Aria", "perfect-brew", "faheemrafiq.dev", ">Shipped<", ">In production<", "must not lose money", "EU/US", "time-zone overlap"];
+const forbidden = ["Aria", "perfect-brew", "faheemrafiq.dev", ">Shipped<", ">In production<", "must not lose money", "Vymo Bot", "inside Telegram", "entirely inside", "EU/US", "time-zone overlap"];
 const phonePatterns = [/(?:\+?\s*\(?92\)?|\b0)[\s().-]*3(?:[\s().-]*\d){9}/];
 
 const failures = [];
@@ -53,7 +53,7 @@ if (html) {
 		if (main < 0 || at < main || at > mainEnd) failures.push(`#${id} must be inside <main>`);
 	}
 	if (!/<footer[\s>]/.test(html)) failures.push("page needs a <footer>");
-	for (const name of ["PushWarden", "Vymo Bot", "AI Support Agent"])
+	for (const name of ["PushWarden", "VymoPay", "AI Support Agent"])
 		if (!new RegExp(`<h3[^>]*>\\s*${name}`).test(html)) failures.push(`case file name must be an <h3>: ${name}`);
 	const lists = html.match(/<(?:ul|ol)\b[^>]*>/g) || [];
 	const bare = lists.filter((t) => !t.includes('role="list"'));

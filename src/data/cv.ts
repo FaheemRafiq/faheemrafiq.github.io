@@ -43,7 +43,7 @@ export const profile = {
 	place: "Lahore, Pakistan",
 	availability: "Open to remote work worldwide",
 	summary:
-		"Full-stack engineer with 3+ years of experience building production web applications in Node.js/TypeScript (NestJS, Express), Go and PHP/Laravel, now focused on shipping LLM features that do real work. Team Lead on Vymo Bot, a crypto platform inside Telegram: built its NestJS AML and SWIFT services and its Go Key Management Service (KMS) and ledger. Built an AI support agent on the Claude Agent SDK, real-time voice AI on OpenAI's Realtime API, and PushWarden, a Go malware-protection tool my team uses daily. Strong security habits: key management, access control, read-only AI data access and secrets handling.",
+		"Full-stack engineer with 3+ years of experience building production web applications in Node.js/TypeScript (NestJS, Express), Go and PHP/Laravel, now focused on shipping LLM features that do real work. Team Lead on VymoPay, a crypto platform: built its NestJS AML and SWIFT services and its Go Key Management Service (KMS) and ledger. Built an AI support agent on the Claude Agent SDK, real-time voice AI on OpenAI's Realtime API, and PushWarden, a Go malware-protection tool my team uses daily. Strong security habits: key management, access control, read-only AI data access and secrets handling.",
 };
 
 export const work: Job[] = [
@@ -53,7 +53,7 @@ export const work: Job[] = [
 		years: "2023 – present",
 		place: "Lahore, Pakistan",
 		points: [
-			"Team Lead for Vymo Bot, a crypto platform inside Telegram (wallets, exchange, staking, AML checks); guided up to 2 developers.",
+			"Team Lead for VymoPay, a crypto platform (wallets, exchange, staking, AML checks); guided up to 2 developers.",
 			"Built the Key Management Service (KMS, envelope encryption with AES-256-GCM) and the ledger service in Go, and the AML and SWIFT check services in NestJS.",
 			"Maintained Cardholder (Laravel, React.js), which converts crypto to USD to load user-issued Visa cards.",
 			"Managed 40+ frontend projects on a Laravel backend, improving performance by 25% through query optimization and caching, and cutting API response time by 20%.",
@@ -91,8 +91,8 @@ export const projects: Project[] = [
 	},
 	{
 		no: "02",
-		name: "Vymo Bot / VymoPay",
-		headline: "A full crypto platform that lives inside Telegram.",
+		name: "VymoPay",
+		headline: "A full crypto platform: wallets, exchange, staking and AML checks.",
 		flows: [
 			{
 				title: "Main parts",
@@ -116,11 +116,11 @@ export const projects: Project[] = [
 				],
 			},
 		],
-		kind: "Telegram crypto platform (Team Lead)",
+		kind: "Crypto platform (Team Lead)",
 		stack: ["Node.js", "NestJS", "Go", "MongoDB", "Redis"],
 		stamp: "Team Lead",
 		points: [
-			"Lead development of an all-in-one digital asset platform built entirely inside Telegram: multi-currency wallets with up to 500 deposit addresses per asset, automatic conversion to stablecoins, market and limit orders, crypto-backed loans, staking and AML risk checks.",
+			"Lead development of an all-in-one digital asset platform: multi-currency wallets with up to 500 deposit addresses per asset, automatic conversion to stablecoins, market and limit orders, crypto-backed loans, staking and AML risk checks.",
 			"Built the backend in Node.js (Express, NestJS) with Go services for the KMS and ledger.",
 			"Exactly-once withdrawals (MongoDB transactions, idempotency keys); BullMQ retries and dead-letter queues.",
 			"Manage the project's code development and guide up to 2 developers.",
