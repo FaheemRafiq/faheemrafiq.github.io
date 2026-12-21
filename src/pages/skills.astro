@@ -1,0 +1,23 @@
+---
+import skills from "../collections/skills.json";
+import SkillItem from "../components/skill-item.astro";
+import PageHeading from "../components/page-heading.astro";
+import Layout from "../layouts/main.astro";
+---
+
+<Layout title="Skills">
+  <section class="relative z-20 max-w-2xl mx-auto my-12 px-7 lg:px-0">
+    <PageHeading
+      title="Skills"
+      description="A list of technologies and tools I use to build modern web applications."
+    />
+
+    <div class="mt-10 space-y-6">
+      {
+        skills.map((skillGroup) => (
+          <SkillItem category={skillGroup.category} items={skillGroup.items} />
+        ))
+      }
+    </div>
+  </section>
+</Layout>

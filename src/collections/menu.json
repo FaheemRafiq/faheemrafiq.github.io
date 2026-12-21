@@ -1,0 +1,22 @@
+[
+	{
+		"name": "Home",
+		"url": "/"
+	},
+	{
+		"name": "Posts",
+		"url": "/posts"
+	},
+	{
+		"name": "Projects",
+		"url": "/projects"
+	},
+	{
+		"name": "Skills",
+		"url": "/skills"
+	},
+	{
+		"name": "About",
+		"url": "/about"
+	}
+]
