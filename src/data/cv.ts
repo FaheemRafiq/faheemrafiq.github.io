@@ -43,7 +43,7 @@ export const profile = {
 	place: "Lahore, Pakistan",
 	availability: "Open to remote work worldwide",
 	summary:
-		"Full-stack engineer with 3+ years of experience building production web applications in Node.js/TypeScript (NestJS, Express), Go and PHP/Laravel, now focused on shipping LLM features that do real work. Team Lead on VymoPay, a crypto platform: built its NestJS AML and SWIFT services and its Go Key Management Service (KMS) and ledger. Built an AI support agent on the Claude Agent SDK, real-time voice AI on OpenAI's Realtime API, and PushWarden, a Go malware-protection tool my team uses daily. Strong security habits: key management, access control, read-only AI data access and secrets handling.",
+		"Full-stack engineer with 3+ years of experience building production web applications in Node.js/TypeScript (NestJS, Express), Go and PHP/Laravel, now focused on shipping LLM features that do real work. Team Lead on VymoPay, a crypto platform. Built an AI support agent on the Claude Agent SDK, real-time voice AI on OpenAI's Realtime API, and PushWarden, a Go malware-protection tool my team uses daily. Strong security habits: key management, access control, read-only AI data access and secrets handling.",
 };
 
 export const work: Job[] = [
@@ -54,7 +54,7 @@ export const work: Job[] = [
 		place: "Lahore, Pakistan",
 		points: [
 			"Team Lead for VymoPay, a crypto platform (wallets, exchange, staking, AML checks); guided up to 2 developers.",
-			"Built the Key Management Service (KMS, envelope encryption with AES-256-GCM) and the ledger service in Go, and the AML and SWIFT check services in NestJS.",
+			"Built core backend services for the VymoPay platform.",
 			"Maintained Cardholder (Laravel, React.js), which converts crypto to USD to load user-issued Visa cards.",
 			"Managed 40+ frontend projects on a Laravel backend, improving performance by 25% through query optimization and caching, and cutting API response time by 20%.",
 			"Promoted to Full Stack Developer in two months; mentored 3 junior developers.",
@@ -95,34 +95,23 @@ export const projects: Project[] = [
 		headline: "A full crypto platform: wallets, exchange, staking and AML checks.",
 		flows: [
 			{
-				title: "Main parts",
+				title: "What the platform covers",
 				sequence: false,
 				steps: [
-					{ label: "Node.js backend", note: "Express, NestJS" },
-					{ label: "Key Management Service", note: "Go, AES-256-GCM" },
-					{ label: "Ledger", note: "Go" },
-					{ label: "AML and SWIFT checks", note: "NestJS" },
-				],
-			},
-			{
-				title: "A withdrawal, exactly once",
-				sequence: true,
-				steps: [
-					{ label: "Withdrawal request" },
-					{ label: "Idempotency key", note: "same key, same result" },
-					{ label: "MongoDB transaction" },
-					{ label: "Queue job", note: "BullMQ" },
-					{ label: "Retry, then dead-letter queue", note: "if it keeps failing" },
+					{ label: "Multi-currency wallets" },
+					{ label: "Automatic conversion to stablecoins" },
+					{ label: "Market and limit orders" },
+					{ label: "Crypto-backed loans" },
+					{ label: "Staking" },
+					{ label: "AML risk checks" },
 				],
 			},
 		],
 		kind: "Crypto platform (Team Lead)",
-		stack: ["Node.js", "NestJS", "Go", "MongoDB", "Redis"],
+		stack: [],
 		stamp: "Team Lead",
 		points: [
-			"Lead development of an all-in-one digital asset platform: multi-currency wallets with up to 500 deposit addresses per asset, automatic conversion to stablecoins, market and limit orders, crypto-backed loans, staking and AML risk checks.",
-			"Built the backend in Node.js (Express, NestJS) with Go services for the KMS and ledger.",
-			"Exactly-once withdrawals (MongoDB transactions, idempotency keys); BullMQ retries and dead-letter queues.",
+			"Lead development of an all-in-one digital asset platform: multi-currency wallets, automatic conversion to stablecoins, market and limit orders, crypto-backed loans, staking and AML risk checks.",
 			"Manage the project's code development and guide up to 2 developers.",
 		],
 	},
@@ -224,8 +213,8 @@ export const doing: DoingCard[] = [
 	},
 	{
 		title: "Crypto and payments",
-		text: "Wallets, a ledger, key management and AML checks for crypto and card platforms.",
-		tags: ["Ledger", "KMS", "AML", "Cards"],
+		text: "Wallets, trading, staking and AML checks for crypto and card platforms.",
+		tags: ["Wallets", "Staking", "AML", "Cards"],
 	},
 	{
 		title: "AI agents",
@@ -242,7 +231,7 @@ export const doing: DoingCard[] = [
 // DRAFT quotes in Faheem's voice, built from his CV. He must confirm or edit them before launch.
 export const quotes: { text: string; about: string }[] = [
 	{ text: "Read-only by default.", about: "On giving an AI agent access to data" },
-	{ text: "A retry must never pay twice.", about: "On exactly-once withdrawals" },
+	{ text: "Secrets stay secret.", about: "On key management and access control" },
 	{ text: "When the problem hurts, build the tool.", about: "On building PushWarden" },
 ];
 

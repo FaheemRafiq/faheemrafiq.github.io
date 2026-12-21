@@ -20,11 +20,10 @@ const required = [
 	"How I think",
 	"Read-only by default",
 	"permission guard",
-	"idempotency key",
 	"Quarantine",
 ];
 // No real phone digits are stored here: phone numbers are caught by pattern.
-const forbidden = ["Aria", "perfect-brew", "faheemrafiq.dev", ">Shipped<", ">In production<", "must not lose money", "Vymo Bot", "inside Telegram", "entirely inside", "EU/US", "time-zone overlap"];
+const forbidden = ["Aria", "perfect-brew", "faheemrafiq.dev", ">Shipped<", ">In production<", "must not lose money", "idempotency", "dead-letter", "Key Management Service", "AES-256", "deposit addresses", "SWIFT", "ledger", "Ledger", "Vymo Bot", "inside Telegram", "entirely inside", "EU/US", "time-zone overlap"];
 const phonePatterns = [/(?:\+?\s*\(?92\)?|\b0)[\s().-]*3(?:[\s().-]*\d){9}/];
 
 const failures = [];
@@ -40,7 +39,7 @@ else {
 
 // Every case file needs a flow map (an ordered list with class "flow").
 const flowCount = html ? (html.match(/<(?:ol|ul)[^>]*class="[^"]*\bflow\b/g) || []).length : 0;
-if (flowCount !== 4) failures.push(`expected exactly 4 flow maps, found ${flowCount}`);
+if (flowCount !== 3) failures.push(`expected exactly 3 flow maps, found ${flowCount}`);
 
 if (html) {
 	const count = (re) => (html.match(re) || []).length;
