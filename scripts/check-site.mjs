@@ -19,11 +19,9 @@ const required = [
 	"Technologies",
 	"How I think",
 	"Read-only by default",
-	"permission guard",
-	"Quarantine",
 ];
 // No real phone digits are stored here: phone numbers are caught by pattern.
-const forbidden = ["Aria", "perfect-brew", "faheemrafiq.dev", ">Shipped<", ">In production<", "must not lose money", "idempotency", "dead-letter", "Key Management Service", "AES-256", "deposit addresses", "SWIFT", "ledger", "Ledger", "Vymo Bot", "inside Telegram", "entirely inside", "EU/US", "time-zone overlap"];
+const forbidden = ["Aria", "perfect-brew", "faheemrafiq.dev", ">Shipped<", ">In production<", "must not lose money", "permission guard", "Permission guard", "uarantine", "ed25519", "Wails", "force-push", "Query check", "Role check", "role-based", "MongoDB database", "idempotency", "dead-letter", "Key Management Service", "AES-256", "deposit addresses", "SWIFT", "ledger", "Ledger", "Vymo Bot", "inside Telegram", "entirely inside", "EU/US", "time-zone overlap"];
 const phonePatterns = [/(?:\+?\s*\(?92\)?|\b0)[\s().-]*3(?:[\s().-]*\d){9}/];
 
 const failures = [];
